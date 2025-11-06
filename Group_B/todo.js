@@ -188,12 +188,30 @@ function sortByDueDate(order = 'asc') {
 
 // this is a helper for testing things it prints the list to the console
 // i found console table and thought it was a cool way to see the array of objects without making a real ui
+// function displayList() {
+//     console.log("\n--- CURRENT TO-DO LIST ---");
+//     if (todoList.length === 0) {
+//         console.log("(The list is empty.)");
+//     } else {
+//         console.table(todoList, ["id", "title", "status", "dateDue"]);
+//     }
+//     console.log("--------------------------\n");
+// }
 function displayList() {
     console.log("\n--- CURRENT TO-DO LIST ---");
     if (todoList.length === 0) {
         console.log("(The list is empty.)");
     } else {
-        console.table(todoList, ["id", "title", "status", "dateDue"]);
+        // manually format the output to ensure consitency 
+        const pad = (str, len) => String(str).padEnd(len);
+
+        console.log(`${pad('ID', 5)}${pad('Title', 35)}${pad('Status', 15)}${pad('Due Date', 25)}`);
+        console.log('-'.repeat(80));
+
+        todoList.forEach(item => {
+            const formattedDate = item.dateDue.toISOString().split('T')[0];
+            console.log(`${pad(item.id, 5)}${pad(item.title, 35)}${pad(item.status, 15)}${pad(formattedDate, 25)}`);
+        });
     }
     console.log("--------------------------\n");
 }
